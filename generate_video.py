@@ -30,7 +30,9 @@ SCENE_FILES = (
 
 
 def get_content_file():
-    files = sorted(CONTENT_DIR.glob("*.md"))
+    files = sorted(CONTENT_DIR.glob("episode_20*.md"))
+    if not files:
+        files = sorted(CONTENT_DIR.glob("episode_*.md"))
     if not files:
         raise FileNotFoundError("content folderలో Markdown file లేదు")
     return files[-1]
