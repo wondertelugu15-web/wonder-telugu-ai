@@ -85,23 +85,13 @@ def make_vertical(clip):
 
 
 def main():
-    # Refuse demo footage; only actual story-matched generated clips are allowed.
-    demo_names = {
-        "01_kitchen.mp4",
-        "02_washing.mp4",
-        "03_chopping.mp4",
-        "04_spices.mp4",
-        "05_stirring.mp4",
-        "06_serving.mp4",
-    }
-    present_samples = sorted(
-        path.name for path in VIDEO_DIR.glob("*.mp4")
-        if path.name in demo_names
-    )
-    if present_samples:
-        raise RuntimeError(
-            "STOP: demo/sample clips cannot be used in Wonder Telugu videos: "
-            + ", ".join(present_samples)
+    # Only the six Agnes-generated family scenes are used. Old cooking demo
+    # clips in assets/videos are intentionally ignored.
+    required_scene_files = [VIDEO_DIR / name for name in SCENE_FILES]
+    missing_scene_files = [str(path) for path in required_scene_files if not path.exists()]
+    if missing_scene_files:
+        raise FileNotFoundError(
+            "Generated family scene clips are missing: " + ", ".join(missing_scene_files)
         )
 
     scenes = get_scenes()
