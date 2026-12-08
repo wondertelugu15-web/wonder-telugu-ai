@@ -1,38 +1,61 @@
-name: Wonder Telugu Replicate Test
+name: Wonder Telugu Daily Family Episode
 
 on:
   workflow_dispatch:
+  schedule:
+    # Daily at 8:30 PM IST (15:00 UTC)
+    - cron: "0 15 * * *"
 
 permissions:
   contents: read
 
+concurrency:
+  group: wonder-telugu-daily-family
+  cancel-in-progress: false
+
 jobs:
-  replicate-test:
+  create-family-episode:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Install packages
+          python-version: "3.11"
+      - name: Install FFmpeg and Telugu fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Install Python packages
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Generate Telugu character voices
+      - name: Generate today's Telugu family story
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: python generate_daily_episode.py
+      - name: Generate Telugu character dialogue audio
         env:
           GIGGY_API_KEY: ${{ secrets.GIGGY_API_KEY }}
         run: python generate_audio.py
-      - name: Generate one capped Replicate test scene
+      - name: Generate photorealistic scenes (requires explicit paid-provider approval)
+        if: ${{ vars.ALLOW_PAID_VIDEO_GENERATION == 'true' }}
         env:
-          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
-        run: python generate_replicate_test.py
-      - name: Save test video
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          ALLOW_PAID_VIDEO_GENERATION: "true"
+        run: |
+          python generate_agnes_scenes.py
+          python generate_video.py
+      - name: Upload daily episode for review
         uses: actions/upload-artifact@v4
         with:
-          name: wonder-telugu-replicate-test
-          path: replicate_test_scene.mp4
-          if-no-files-found: error
+          name: wonder-telugu-family-episode-${{ github.run_number }}
+          path: |
+            content/episode_*.md
+            telugu_audio.mp3
+            wonder_telugu_video.mp4
+          if-no-files-found: warn
           retention-days: 7
