@@ -1,10 +1,10 @@
 from __future__ import annotations
-import json, os, re, urllib.request
+import json, os, re, urllib.request, urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 OUT_DIR = Path("content")
 CAST = ["అత్తయ్య","మామయ్య","పెద్ద కోడలు","పెద్ద కొడుకు","చిన్న కోడలు","చిన్న కూతురు/చెల్లి","పెద్దబ్బాయి","చిన్నబ్బాయి","పెద్దమ్మాయి","చిన్నమ్మాయి"]
 PROMPT = """
@@ -35,8 +35,12 @@ def main():
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}",
         data=json.dumps(body,ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type":"application/json"},method="POST")
-    with urllib.request.urlopen(req,timeout=120) as response:
-        result=json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=120) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Gemini API failed: HTTP {exc.code}: {detail[:1500]}") from exc
     raw=result["candidates"][0]["content"]["parts"][0]["text"].strip()
     raw=re.sub(r"^```(?:json)?\s*|\s*```$","",raw,flags=re.I)
     episode=json.loads(raw)
