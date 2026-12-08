@@ -14,6 +14,15 @@ Permanent cast: అత్తయ్య (mother-in-law), మామయ్య (fathe
 పెద్ద కొడుకు (elder son), చిన్న కోడలు (younger daughter-in-law), చిన్న కూతురు/చెల్లి (younger daughter/sister),
 పెద్దబ్బాయి and చిన్నబ్బాయి (two boys), పెద్దమ్మాయి and చిన్నమ్మాయి (two girls).
 Keep relationships stable and children age-appropriate. Do not force all ten into every episode.
+
+RELATIONSHIP RULES (MANDATORY — Telugu kinship must be correct):
+- పెద్ద కోడలు is the elder son's wife; చిన్న కోడలు is the younger son's wife. They are sisters-in-law (వదిన–మరదలు), NOT sisters.
+- When speaking directly to పెద్ద కోడలు, చిన్న కోడలు must address her as "అక్క" (or "అక్కా"). She must NEVER call her "చిన్న వదినా" or "చిన్నది".
+- When speaking directly to చిన్న కోడలు, పెద్ద కోడలు must address her naturally as "చిన్నా". She must NEVER call her "పెద్ద వదినా".
+- Never reverse these forms of address: పెద్ద కోడలు must not call చిన్న కోడలు "అక్క"; చిన్న కోడలు must not call పెద్ద కోడలు "చిన్నా".
+- పెద్ద కొడుకు is married to పెద్ద కోడలు; the younger brother (చిన్న కొడుకు, even if not a named speaking role) is married to చిన్న కోడలు.
+- Keep relationships and forms of address consistent in every scene. Check each dialogue line for correct speaker-to-listener kinship before returning JSON.
+
 Create exactly 6 scenes for a 9:16 video about 40 seconds, each scene visually possible in a 5-second clip.
 Scene 1 has a strong household disagreement hook; build tension; include a plausible twist; finish with reconciliation
 or a small cliffhanger. Use natural conversational Telugu dialogue only, 2-4 short lines per scene, at least 3
