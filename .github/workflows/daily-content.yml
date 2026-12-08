@@ -2,6 +2,14 @@ name: Wonder Telugu Daily Family Episode
 
 on:
   workflow_dispatch:
+  # Also start a run when the family episode pipeline itself is updated.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily-content.yml"
+      - "generate_daily_episode.py"
+      - "generate_audio.py"
+      - "requirements.txt"
   schedule:
     # Daily at 8:30 PM IST (15:00 UTC)
     - cron: "0 15 * * *"
@@ -15,47 +23,76 @@ concurrency:
 
 jobs:
   create-family-episode:
+    name: Generate Telugu family story and dialogue audio
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
       - name: Install FFmpeg and Telugu fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
+
       - name: Install Python packages
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Check required API secrets are configured
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GIGGY_API_KEY: ${{ secrets.GIGGY_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || (echo "::error::Missing GEMINI_API_KEY repository secret" && exit 1)
+          test -n "$GIGGY_API_KEY" || (echo "::error::Missing GIGGY_API_KEY repository secret" && exit 1)
+          echo "Required story and audio secrets are present."
+
       - name: Generate today's Telugu family story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
         run: python generate_daily_episode.py
+
       - name: Generate Telugu character dialogue audio
         env:
           GIGGY_API_KEY: ${{ secrets.GIGGY_API_KEY }}
         run: python generate_audio.py
-      - name: Generate photorealistic scenes (requires explicit paid-provider approval)
+
+      - name: Generate photorealistic scenes (paid; opt-in only)
         if: ${{ vars.ALLOW_PAID_VIDEO_GENERATION == 'true' }}
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           ALLOW_PAID_VIDEO_GENERATION: "true"
         run: |
+          test -n "$AGNES_API_KEY" || (echo "::error::Missing AGNES_API_KEY repository secret" && exit 1)
           python generate_agnes_scenes.py
           python generate_video.py
-      - name: Upload daily episode for review
+
+      - name: Upload story and dialogue audio
         uses: actions/upload-artifact@v4
         with:
           name: wonder-telugu-family-episode-${{ github.run_number }}
           path: |
             content/episode_*.md
             telugu_audio.mp3
-            wonder_telugu_video.mp4
-          if-no-files-found: warn
+            assets/audio/scene_*.mp3
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload video if paid video generation was enabled
+        if: ${{ vars.ALLOW_PAID_VIDEO_GENERATION == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wonder-telugu-family-video-${{ github.run_number }}
+          path: wonder_telugu_video.mp4
+          if-no-files-found: error
           retention-days: 7
