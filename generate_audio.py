@@ -26,13 +26,19 @@ VOICES = {
     "మామయ్య": "ccc70883-70d0-4a97-be95-5f4f0f58b64e",
     "అందరూ": "ccc70883-70d0-4a97-be95-5f4f0f58b64e",
     "పిల్ల": "1e70b97b-9a47-420a-86c1-33e80e3cda42",
+    "చిన్న కూతురు/చెల్లి": "1e70b97b-9a47-420a-86c1-33e80e3cda42",
+    "పెద్దబ్బాయి": "07dfcc98-9c82-4308-9bd5-ff329cb4cdbb",
+    "చిన్నబ్బాయి": "ccc70883-70d0-4a97-be95-5f4f0f58b64e",
+    "పెద్దమ్మాయి": "bfa43980-3843-4372-a218-18a7917a0a2f",
+    "చిన్నమ్మాయి": "20f1ddf7-61ab-4ee5-8691-d8a26eb53b9f",
 }
 
 def get_content_file():
-    preferred = CONTENT_DIR / "episode_001.md"
-    if preferred.exists():
-        return preferred
-    files = sorted(CONTENT_DIR.glob("episode_*.md"))
+    files = sorted(CONTENT_DIR.glob("episode_20*.md"))
+    if not files:
+        preferred = CONTENT_DIR / "episode_001.md"
+        if preferred.exists():
+            return preferred
     if not files:
         raise FileNotFoundError("contentలో episode_*.md script లేదు")
     return files[-1]
