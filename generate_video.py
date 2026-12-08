@@ -20,12 +20,12 @@ FPS = 24
 SCENE_COUNT = 6
 
 SCENE_FILES = (
-    "agnes_01_kitchen.mp4",
-    "agnes_02_washing.mp4",
-    "agnes_03_chopping.mp4",
-    "agnes_04_spices.mp4",
-    "agnes_05_stirring.mp4",
-    "agnes_06_serving.mp4",
+    "agnes_01_scene.mp4",
+    "agnes_02_scene.mp4",
+    "agnes_03_scene.mp4",
+    "agnes_04_scene.mp4",
+    "agnes_05_scene.mp4",
+    "agnes_06_scene.mp4",
 )
 
 
