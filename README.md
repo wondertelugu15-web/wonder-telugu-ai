@@ -1,5 +1,19 @@
 # Wonder Telugu — Telugu Joint-Family Drama
 
+## Approved on-screen family cast
+
+- Sujatha (సుజాత) — mother-in-law (అత్తయ్య) to Priya and Anusha.
+- Raju (రాజు) — father-in-law (మామయ్య) to Priya and Anusha.
+- Priya (ప్రియ) — Ramesh's wife; elder daughter-in-law (పెద్ద కోడలు).
+- Anusha (అనుష) — Suresh's wife; younger daughter-in-law (చిన్న కోడలు).
+- Ramesh (రమేష్) — Priya's husband; elder son.
+- Suresh (సురేష్) — Anusha's husband; younger son.
+- Roja (రోజా) — Ramesh and Suresh's sister.
+
+In dialogue, Priya and Anusha address Sujatha as **అత్తయ్య** and Raju as **మామయ్య**. Preserve the seven user-approved Flow character portraits, appearances, clothing and voice assignments. Do not invent or reverse family relationships.
+
+The user-approved Episode 01 script is stored at `approved/episode-01-atha-manasulo-anumanam.md`. It is a script asset only; it has not been rendered into a video or published.
+
 Wonder Telugu's current content focus is original, fictional Telugu family-drama episodes. The active daily pipeline creates a fresh story and character dialogue audio. Health reels are not part of the active content workflow.
 
 ## Permanent fictional family
